@@ -3,7 +3,9 @@
 
 User-agent: *
 Allow: /
+Allow: /manifest.json
 Disallow: /*.json$
+Crawl-delay: 1
 
 # Google Bot - Full Access
 User-agent: Googlebot
@@ -12,10 +14,6 @@ Allow: /
 # Bing Bot - Full Access
 User-agent: Bingbot
 Allow: /
-
-# Crawl Delay for other bots
-User-agent: *
-Crawl-delay: 1
 
 # Sitemap Location
 Sitemap: https://www.3bnaser.online/sitemap.xml
