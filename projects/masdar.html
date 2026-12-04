@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masdar International | Mohamed Abdelnaser</title>
+    <meta name="description" content="Masdar International corporate website built with Next.js 14, TypeScript, a Gemini-powered AI chatbot, and full technical SEO. Case study by Mohamed Abdelnaser.">
+    <link rel="icon" type="image/png" href="../images/3bnaser-favicon-32.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --accent: #2f81d9; --bg: #05080f; --panel: rgba(8, 15, 26, 0.78); --line: rgba(255, 255, 255, 0.08); --text: #e2e8f0; --muted: #94a3b8; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.65; }
+        .topbar { position: sticky; top: 0; z-index: 10; background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+        .topbar-inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; }
+        .back { color: var(--text); text-decoration: none; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; }
+        .back:hover { color: var(--accent); }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 72px; }
+        .meta { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px; }
+        h1 { color: #f8fafc; font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
+        .role-line { color: var(--muted); font-size: 1rem; margin-bottom: 26px; }
+        .role-line a { color: var(--accent); text-decoration: none; }
+        .links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+        .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 999px; font-size: 0.95rem; font-weight: 600; text-decoration: none; border: 1px solid transparent; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-outline { border-color: rgba(255, 255, 255, 0.16); color: var(--text); background: rgba(255, 255, 255, 0.04); }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        section { margin-bottom: 40px; }
+        h2 { color: #f8fafc; font-size: 1.25rem; margin-bottom: 14px; }
+        p { color: var(--text); }
+        .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px 26px 30px; }
+        ul.feats { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 18px; }
+        ul.feats li { position: relative; padding-left: 18px; color: var(--text); }
+        ul.feats li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+        .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+        .chips span { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); border-radius: 999px; padding: 7px 15px; font-size: 0.86rem; color: var(--text); }
+        .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .shots figure { margin: 0; }
+        .shots img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #050a11; }
+        .shots figcaption { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
+        .credit { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 16px 20px; color: var(--text); }
+        .credit a { color: var(--accent); text-decoration: none; }
+        .note { color: var(--muted); font-size: 0.92rem; }
+        footer { border-top: 1px solid var(--line); padding: 22px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .shots.single{grid-template-columns:1fr}
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="back" href="../index.html#projects"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+        </div>
+    </header>
+    <main class="wrap">
+        <p class="meta">Corporate Website · Client Project</p>
+        <h1>Masdar International</h1>
+        <p class="role-line">Front-End Developer · Client Project</p>
+        <div class="links"><a class="btn btn-primary" href="https://masdaar.co/" target="_blank" rel="noopener" aria-label="Visit Live Site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit Live Site</a></div>
+        <section class="panel">
+            <h2>About the project</h2>
+            <p>Architected and developed the official digital experience for Masdar International, focusing on a highly scalable architecture to meet real business requirements.</p>
+            <ul class="feats" style="margin-top:14px">
+                <li>Built a robust and high-performing front-end architecture using Next.js 14 (App Router) and TypeScript.</li>
+                <li>Integrated a smart AI Chatbot powered by the Gemini API with optimized prompt engineering for 24/7 customer support.</li>
+                <li>Developed a seamless Smart Contact System utilizing Next.js API Routes and Nodemailer.</li>
+                <li>Executed a complete Technical SEO setup (Metadata Optimization, JSON-LD Schema, and Sitemaps) to maximize Google indexing and online visibility.</li>
+                <li>Designed dynamic digital equipment catalogs and categorized project showcases with fluid animations using Tailwind CSS and Framer Motion.</li>
+            </ul>
+        </section>
+        <section>
+            <h2>My role</h2>
+            <p>Client project for <strong>Masdar International</strong>. I architected and developed the full site end to end: the Next.js front end, the AI chatbot integration, the contact system, and the technical SEO setup.</p>
+        </section>
+        <section>
+            <h2>Highlights</h2>
+            <ul class="feats"><li>Next.js 14 App Router architecture</li>
+                <li>Gemini-powered AI support chatbot</li>
+                <li>Smart contact system with Nodemailer</li>
+                <li>Full technical SEO setup</li></ul>
+        </section>
+        <section>
+            <h2>Tech stack</h2>
+            <div class="chips"><span>Next.js 14</span>
+                <span>TypeScript</span>
+                <span>Tailwind CSS</span>
+                <span>Framer Motion</span>
+                <span>Gemini API</span>
+                <span>Nodemailer</span>
+                <span>Technical SEO</span></div>
+        </section>
+        <section>
+            <h2>Screenshots</h2>
+            <div class="shots single"><figure><img src="../projects-masdar-1.jpg" alt="Masdar International website"><figcaption>Masdar International website</figcaption></figure></div>
+        </section>
+        
+        
+    </main>
+    <footer>&copy; 2026 Mohamed Abdelnaser. All rights reserved.</footer>
+</body>
+</html>
