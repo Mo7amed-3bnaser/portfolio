@@ -2295,8 +2295,8 @@
         "width": 512,
         "height": 512
       },
-      "jobTitle": "Expert Front-End Developer & Full-Stack Specialist",
-      "description": "Expert Front-End Developer specializing in JavaScript, React, Node.js, MongoDB, and modern web technologies. 3+ years of professional experience with 20+ successful projects delivered.",
+      "jobTitle": "Front-End Developer",
+      "description": "Front-End Developer specializing in JavaScript, React, Node.js, MongoDB, and modern web technologies.",
       "email": "mohamedabdelnaser1010@gmail.com",
       "telephone": "+201207166536",
       "worksFor": {
@@ -2321,11 +2321,6 @@
         "Git & Version Control",
         "API Integration"
       ],
-      "hasCredential": {
-        "@type": "EducationalOccupationalCredential",
-        "name": "Front-End Development",
-        "description": "3+ years of professional front-end development experience"
-      },
       "sameAs": [
         "https://www.instagram.com/m_3bdelnaser/",
         "https://www.facebook.com/share/12CPZ2MdKTb/",
@@ -2367,7 +2362,7 @@
       "name": "Mohamed Abdelnaser Portfolio",
       "alternateName": "3bnaser Portfolio",
       "url": "https://www.3bnaser.online/",
-      "description": "Expert Front-End Developer portfolio showcasing 20+ modern web projects, JavaScript applications, React components, and full-stack solutions by Mohamed Abdelnaser (3bnaser)",
+      "description": "Front-End Developer portfolio showcasing modern web projects, JavaScript applications, React components, and full-stack solutions by Mohamed Abdelnaser (3bnaser)",
       "inLanguage": "en-US",
       "isAccessibleForFree": true,
       "author": {
@@ -3898,7 +3893,106 @@
                 grid-template-columns: 1fr !important;
             }
         }
-    </style></head>
+    </style>
+    <style id="projects-grid-and-hero-fix">
+        /* Hero: reserve real space for the SCROLL indicator so it never overlaps the CTA buttons */
+        #home.hero-section {
+            height: auto !important;
+            min-height: 100vh !important;
+            padding-top: 96px !important;
+            padding-bottom: 140px !important;
+        }
+
+        .scroll-indicator {
+            bottom: 24px !important;
+        }
+
+        @media (max-width: 768px) {
+            #home.hero-section {
+                min-height: 100svh !important;
+                padding-top: calc(max(8px, env(safe-area-inset-top)) + var(--mobile-nav-height, 58px) + 18px) !important;
+                padding-bottom: max(34px, env(safe-area-inset-bottom)) !important;
+            }
+        }
+
+        /* Projects: static grid where every project card is visible without interaction */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        .project-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+            border-radius: 22px;
+            background: rgba(8, 15, 26, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .project-card:hover .project-slide-media img {
+            transform: scale(1.025);
+        }
+
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: #F8FAFC;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .project-link:hover,
+        .project-link:focus-visible {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .project-note {
+            color: var(--color-text-secondary, #94A3B8);
+            font-size: 0.85rem;
+            margin: 0 0 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .project-card {
+                grid-template-columns: 1fr !important;
+            }
+
+            .project-card .project-slide-content {
+                padding: 28px 24px 34px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .project-card {
+                border-radius: 18px;
+            }
+
+            .project-card .project-slide-content {
+                padding: 22px 18px 26px !important;
+            }
+        }
+    </style>
+</head>
 
 <body>
     <!-- Global Noise Texture Overlay -->
@@ -4070,14 +4164,6 @@
                         </div>
 
                         <div class="about-meta-row">
-                            <div class="experience-card about-experience-compact">
-                                <div class="exp-number">3</div>
-                                <div class="exp-divider"></div>
-                                <div class="exp-text">
-                                    <span>YEARS OF EXPERIENCE</span>
-                                    <strong>Front-End Development</strong>
-                                </div>
-                            </div>
                             <div class="about-stack" aria-label="Main stack">
                                 <span>React</span>
                                 <span>Next.js</span>
@@ -4282,163 +4368,202 @@
                         useful product experiences.</p>
                     <div class="section-line"></div>
                 </div>
-                <div class="project-slider" data-aos="fade-up" aria-roledescription="carousel"
-                    aria-label="Selected portfolio projects">
-                    <div class="project-slider-track">
-                        <article class="project-slide active" aria-hidden="false">
-                            <div class="project-slide-media"><img src="images/tamkeen.png"
-                                    alt="Tamkeen educational platform preview" width="1931" height="913"
-                                    loading="lazy">
+                <div class="projects-grid" data-aos="fade-up" aria-label="Selected portfolio projects">
+                    <article class="project-card">
+                        <div class="project-slide-media"><img src="images/tamkeen.png"
+                                alt="Tamkeen educational platform preview" width="1931" height="913"
+                                loading="lazy">
+                        </div>
+                        <div class="project-slide-content">
+                            <p class="project-meta">Educational Platform &middot; 2026</p>
+                            <h3>Tamkeen &mdash; Educational Platform</h3>
+                            <p class="project-role">Full-Stack Developer &middot; Co-built with <a
+                                    href="https://www.yasajaber.me/" target="_blank" rel="noopener">Yasa Jaber</a>
+                            </p>
+                            <p class="project-summary">An Arabic online learning platform for secondary students
+                                with student accounts, teacher and course discovery, activation-code access, and
+                                connected dashboards for admins and teachers.</p>
+                            <ul class="project-features">
+                                <li>Login, register, and validation flows</li>
+                                <li>Teachers, courses, and course details</li>
+                                <li>Activation-code course access</li>
+                                <li>Admin and teacher dashboards</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>Next.js</span><span>React</span><span>Authentication</span><span>Database
+                                    Integration</span><span>Dashboards</span><span>Activation Codes</span>
                             </div>
-                            <div class="project-slide-content">
-                                <p class="project-meta">Educational Platform &middot; 2026</p>
-                                <h3>Tamkeen &mdash; Educational Platform</h3>
-                                <p class="project-role">Full-Stack Developer &middot; Co-built with <a
-                                        href="https://www.yasajaber.me/" target="_blank" rel="noopener">Yasa Jaber</a>
-                                </p>
-                                <p class="project-summary">An Arabic online learning platform for secondary students
-                                    with student accounts, teacher and course discovery, activation-code access, and
-                                    connected dashboards for admins and teachers.</p>
-                                <ul class="project-features">
-                                    <li>Login, register, and validation flows</li>
-                                    <li>Teachers, courses, and course details</li>
-                                    <li>Activation-code course access</li>
-                                    <li>Admin and teacher dashboards</li>
-                                </ul>
-                                <div class="tech-stack">
-                                    <span>Next.js</span><span>React</span><span>Authentication</span><span>Database
-                                        Integration</span><span>Dashboards</span><span>Activation Codes</span>
-                                </div>
-                                <div class="project-actions"><a href="https://www.tamkeeen.online/" target="_blank" rel="noopener" class="project-arrow-link" aria-label="Open Tamkeen live site"><i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+                            <div class="project-actions">
+                                <a href="projects/tamkeen.html" class="project-link" aria-label="Read the Tamkeen case study"><i class="fas fa-file-lines" aria-hidden="true"></i> Case Study</a>
+                                <a href="https://www.tamkeeen.online/" target="_blank" rel="noopener" class="project-link" aria-label="Open Tamkeen live site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site</a>
                             </div>
-                        </article>
-                        <article class="project-slide" aria-hidden="true">
-                            <div class="project-slide-media"><img
-                                    src="images/WhatsApp Image 2026-03-09 at 4.34.56 PM.jpeg"
-                                    alt="Masar e-learning platform preview" width="760" height="428" loading="lazy">
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-slide-media"><img
+                                src="images/WhatsApp Image 2026-03-09 at 4.34.56 PM.jpeg"
+                                alt="Masar e-learning platform preview" width="760" height="428" loading="lazy">
+                        </div>
+                        <div class="project-slide-content">
+                            <p class="project-meta">E-Learning Platform &middot; 2026</p>
+                            <h3>Masar &mdash; E-Learning Platform</h3>
+                            <p class="project-role">Front-End Developer &middot; Co-built with <a
+                                    href="https://www.yasajaber.me/" target="_blank" rel="noopener">Yasa Jaber</a>
+                            </p>
+                            <p class="project-summary">A complete learning platform with authentication, course
+                                management, payments, certificates, and protected educational content.</p>
+                            <ul class="project-features">
+                                <li>Role-based dashboards</li>
+                                <li>Course browsing and purchase flow</li>
+                                <li>Email verification and JWT auth</li>
+                                <li>Protected video content</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>React</span><span>TypeScript</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>REST
+                                    API</span>
                             </div>
-                            <div class="project-slide-content">
-                                <p class="project-meta">E-Learning Platform &middot; 2026</p>
-                                <h3>Masar &mdash; E-Learning Platform</h3>
-                                <p class="project-role">Front-End Developer &middot; Co-built with <a
-                                        href="https://www.yasajaber.me/" target="_blank" rel="noopener">Yasa Jaber</a>
-                                </p>
-                                <p class="project-summary">A complete learning platform with authentication, course
-                                    management, payments, certificates, and protected educational content.</p>
-                                <ul class="project-features">
-                                    <li>Role-based dashboards</li>
-                                    <li>Course browsing and purchase flow</li>
-                                    <li>Email verification and JWT auth</li>
-                                    <li>Protected video content</li>
-                                </ul>
-                                <div class="tech-stack">
-                                    <span>React</span><span>TypeScript</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>REST
-                                        API</span>
-                                </div>
-                                <div class="project-actions"><a href="https://masar-zsel.onrender.com/" target="_blank" rel="noopener" class="project-arrow-link" aria-label="Open Masar live demo"><i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+                            <div class="project-actions">
+                                <a href="projects/masar.html" class="project-link" aria-label="Read the Masar case study"><i class="fas fa-file-lines" aria-hidden="true"></i> Case Study</a>
+                                <a href="https://masar-zsel.onrender.com/" target="_blank" rel="noopener" class="project-link" aria-label="Open Masar live demo"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                                <a href="https://github.com/Mo7amed-3bnaser/e-learning-platform" target="_blank" rel="noopener" class="project-link" aria-label="View Masar code on GitHub"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
                             </div>
-                        </article>
-                        <article class="project-slide" aria-hidden="true">
-                            <div class="project-slide-media"><img
-                                    src="images/WhatsApp Image 2025-12-07 at 04.58.55_7fa9786e.jpg"
-                                    alt="TradePulse market prices interface preview" width="760" height="428"
-                                    loading="lazy"></div>
-                            <div class="project-slide-content">
-                                <p class="project-meta">Finance Dashboard &middot; 2025</p>
-                                <h3>TradePulse</h3>
-                                <p class="project-role">Front-End Developer &middot; Solo Project</p>
-                                <p class="project-summary">A real-time crypto and gold prices platform with charts,
-                                    calculators, alerts, and responsive market views.</p>
-                                <ul class="project-features">
-                                    <li>Live market data</li>
-                                    <li>Interactive charts</li>
-                                    <li>Calculator and alerts</li>
-                                    <li>PWA-friendly experience</li>
-                                </ul>
-                                <div class="tech-stack"><span>React</span><span>Zustand</span><span>React
-                                        Query</span><span>Tailwind CSS</span><span>Recharts</span><span>PWA</span></div>
-                                <div class="project-actions"><a href="https://goldpulse.netlify.app/" target="_blank" rel="noopener" class="project-arrow-link" aria-label="Open TradePulse live demo"><i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-slide-media"><img src="images/masdar-home.png"
+                                alt="Masdar International corporate website preview" width="1440" height="900" loading="lazy">
+                        </div>
+                        <div class="project-slide-content">
+                            <p class="project-meta">Corporate Website &middot; Client Project</p>
+                            <h3>Masdar International</h3>
+                            <p class="project-role">Front-End Developer &middot; Client Project</p>
+                            <p class="project-summary">The official digital experience for Masdar International: a
+                                scalable Next.js front end with an AI support chatbot, a smart contact system, full
+                                technical SEO, and animated equipment catalogs.</p>
+                            <ul class="project-features">
+                                <li>Next.js 14 App Router architecture</li>
+                                <li>Gemini-powered AI support chatbot</li>
+                                <li>Smart contact system with Nodemailer</li>
+                                <li>Full technical SEO setup</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>Next.js 14</span><span>TypeScript</span><span>Tailwind CSS</span><span>Framer
+                                    Motion</span><span>Gemini API</span><span>Nodemailer</span><span>Technical SEO</span>
                             </div>
-                        </article>
-                        <article class="project-slide" aria-hidden="true">
-                            <div class="project-slide-media"><img
-                                    src="images/ChatGPT Image Oct 14, 2025, 03_00_33 AM.png"
-                                    alt="FocusFlow productivity app preview" width="760" height="428" loading="lazy">
+                            <div class="project-actions">
+                                <a href="projects/masdar.html" class="project-link" aria-label="Read the Masdar International case study"><i class="fas fa-file-lines" aria-hidden="true"></i> Case Study</a>
+                                <a href="https://masdaar.co/" target="_blank" rel="noopener" class="project-link" aria-label="Open Masdar International live site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Site</a>
                             </div>
-                            <div class="project-slide-content">
-                                <p class="project-meta">Productivity App &middot; 2025</p>
-                                <h3>FocusFlow</h3>
-                                <p class="project-role">Front-End Developer &middot; Solo Project</p>
-                                <p class="project-summary">A productivity ecosystem combining Pomodoro sessions, task
-                                    management, analytics, and gamified progress.</p>
-                                <ul class="project-features">
-                                    <li>Pomodoro timer</li>
-                                    <li>Task management</li>
-                                    <li>Analytics dashboard</li>
-                                    <li>Achievement system</li>
-                                </ul>
-                                <div class="tech-stack"><span>React</span><span>Vite</span><span>Redux
-                                        Toolkit</span><span>Chart.js</span><span>CSS3</span><span>LocalStorage</span>
-                                </div>
-                                <div class="project-actions"><a href="https://focusflow-system.netlify.app/" target="_blank" rel="noopener" class="project-arrow-link" aria-label="Open FocusFlow live demo"><i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-slide-media"><img
+                                src="images/WhatsApp Image 2025-12-07 at 04.58.55_7fa9786e.jpg"
+                                alt="TradePulse market prices interface preview" width="760" height="428"
+                                loading="lazy"></div>
+                        <div class="project-slide-content">
+                            <p class="project-meta">Finance Dashboard &middot; 2025</p>
+                            <h3>TradePulse</h3>
+                            <p class="project-role">Front-End Developer &middot; Solo Project</p>
+                            <p class="project-summary">A real-time crypto and gold prices platform with charts,
+                                calculators, alerts, and responsive market views.</p>
+                            <ul class="project-features">
+                                <li>Live market data</li>
+                                <li>Interactive charts</li>
+                                <li>Calculator and alerts</li>
+                                <li>PWA-friendly experience</li>
+                            </ul>
+                            <div class="tech-stack"><span>React</span><span>Zustand</span><span>React
+                                    Query</span><span>Tailwind CSS</span><span>Recharts</span><span>PWA</span></div>
+                            <div class="project-actions">
+                                <a href="projects/tradepulse.html" class="project-link" aria-label="Read the TradePulse case study"><i class="fas fa-file-lines" aria-hidden="true"></i> Case Study</a>
+                                <a href="https://goldpulse.netlify.app/" target="_blank" rel="noopener" class="project-link" aria-label="Open TradePulse live demo"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                                <a href="https://github.com/Mo7amed-3bnaser/TradePulse" target="_blank" rel="noopener" class="project-link" aria-label="View TradePulse code on GitHub"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
                             </div>
-                        </article>
-                        <article class="project-slide" aria-hidden="true">
-                            <div class="project-slide-media"><img
-                                    src="images/ChatGPT Image Aug 6, 2025, 05_16_59 PM.png"
-                                    alt="ShopZone ecommerce website preview" width="760" height="428" loading="lazy">
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-slide-media"><img
+                                src="images/ChatGPT Image Oct 14, 2025, 03_00_33 AM.png"
+                                alt="FocusFlow productivity app preview" width="760" height="428" loading="lazy">
+                        </div>
+                        <div class="project-slide-content">
+                            <p class="project-meta">Productivity App &middot; 2025</p>
+                            <h3>FocusFlow</h3>
+                            <p class="project-role">Front-End Developer &middot; Solo Project</p>
+                            <p class="project-summary">A productivity ecosystem combining Pomodoro sessions, task
+                                management, analytics, and gamified progress.</p>
+                            <ul class="project-features">
+                                <li>Pomodoro timer</li>
+                                <li>Task management</li>
+                                <li>Analytics dashboard</li>
+                                <li>Achievement system</li>
+                            </ul>
+                            <div class="tech-stack"><span>React</span><span>Vite</span><span>Redux
+                                    Toolkit</span><span>Chart.js</span><span>CSS3</span><span>LocalStorage</span>
                             </div>
-                            <div class="project-slide-content">
-                                <p class="project-meta">E-Commerce &middot; 2025</p>
-                                <h3>ShopZone</h3>
-                                <p class="project-role">Full-Stack Developer &middot; Solo Project</p>
-                                <p class="project-summary">A responsive e-commerce experience with authentication, cart
-                                    flow, product browsing, and server-backed data.</p>
-                                <ul class="project-features">
-                                    <li>Product browsing</li>
-                                    <li>Authentication flow</li>
-                                    <li>Shopping cart</li>
-                                    <li>Responsive commerce UI</li>
-                                </ul>
-                                <div class="tech-stack">
-                                    <span>JavaScript</span><span>Node.js</span><span>MongoDB</span><span>Fetch
-                                        API</span><span>HTML5</span><span>CSS3</span>
-                                </div>
-                                <div class="project-actions"><a href="https://shopzone-1-mcnz.onrender.com" target="_blank" rel="noopener" class="project-arrow-link" aria-label="Open ShopZone live demo"><i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+                            <div class="project-actions">
+                                <a href="projects/focusflow.html" class="project-link" aria-label="Read the FocusFlow case study"><i class="fas fa-file-lines" aria-hidden="true"></i> Case Study</a>
+                                <a href="https://focusflow-system.netlify.app/" target="_blank" rel="noopener" class="project-link" aria-label="Open FocusFlow live demo"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                                <a href="https://github.com/Mo7amed-3bnaser/focusflow-ecosystem" target="_blank" rel="noopener" class="project-link" aria-label="View FocusFlow code on GitHub"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
                             </div>
-                        </article>
-                        <article class="project-slide" aria-hidden="true">
-                            <div class="project-slide-media"><img
-                                    src="images/ChatGPT Image Jun 17, 2025, 02_31_07 AM.png"
-                                    alt="AI Image Generator interface preview" width="760" height="428" loading="lazy">
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-slide-media"><img
+                                src="images/ChatGPT Image Aug 6, 2025, 05_16_59 PM.png"
+                                alt="ShopZone ecommerce website preview" width="760" height="428" loading="lazy">
+                        </div>
+                        <div class="project-slide-content">
+                            <p class="project-meta">E-Commerce &middot; 2025</p>
+                            <h3>ShopZone</h3>
+                            <p class="project-role">Full-Stack Developer &middot; Solo Project</p>
+                            <p class="project-summary">A responsive e-commerce experience with authentication, cart
+                                flow, product browsing, and server-backed data.</p>
+                            <ul class="project-features">
+                                <li>Product browsing</li>
+                                <li>Authentication flow</li>
+                                <li>Shopping cart</li>
+                                <li>Responsive commerce UI</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>JavaScript</span><span>Node.js</span><span>MongoDB</span><span>Fetch
+                                    API</span><span>HTML5</span><span>CSS3</span>
                             </div>
-                            <div class="project-slide-content">
-                                <p class="project-meta">AI Tool &middot; 2025</p>
-                                <h3>AI Image Generator</h3>
-                                <p class="project-role">Front-End Developer &middot; Solo Project</p>
-                                <p class="project-summary">A lightweight AI generation interface with prompt controls,
-                                    API integration, output preview, and responsive states.</p>
-                                <ul class="project-features">
-                                    <li>Prompt-based generation</li>
-                                    <li>API request handling</li>
-                                    <li>Output preview</li>
-                                    <li>Loading and error states</li>
-                                </ul>
-                                <div class="tech-stack">
-                                    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>API</span>
-                                </div>
-                                <div class="project-actions"><a href="https://mo7amed-3bnaser.github.io/Ai-Image-Generator/" target="_blank" rel="noopener" class="project-arrow-link" aria-label="Open AI Image Generator live demo"><i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
+                            <p class="project-note">Live demo is currently offline; the full code is on GitHub.</p>
+                            <div class="project-actions">
+                                <a href="projects/shopzone.html" class="project-link" aria-label="Read the ShopZone case study"><i class="fas fa-file-lines" aria-hidden="true"></i> Case Study</a>
+                                <a href="https://github.com/Mo7amed-3bnaser/ShopZone" target="_blank" rel="noopener" class="project-link" aria-label="View ShopZone code on GitHub"><i class="fab fa-github" aria-hidden="true"></i> View Code</a>
                             </div>
-                        </article>
-                    </div>
-                    <button class="project-slider-btn prev" type="button" aria-label="Previous project"><i
-                            class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                    <button class="project-slider-btn next" type="button" aria-label="Next project"><i
-                            class="fas fa-chevron-right" aria-hidden="true"></i></button>
-                    <div class="project-slider-footer">
-                        <div class="project-slider-dots" aria-label="Project pagination"></div>
-                        <div class="project-slider-progress" aria-hidden="true"><span></span></div>
-                    </div>
+                        </div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-slide-media"><img
+                                src="images/ChatGPT Image Jun 17, 2025, 02_31_07 AM.png"
+                                alt="AI Image Generator interface preview" width="760" height="428" loading="lazy">
+                        </div>
+                        <div class="project-slide-content">
+                            <p class="project-meta">AI Tool &middot; 2025</p>
+                            <h3>AI Image Generator</h3>
+                            <p class="project-role">Front-End Developer &middot; Solo Project</p>
+                            <p class="project-summary">A lightweight AI generation interface with prompt controls,
+                                API integration, output preview, and responsive states.</p>
+                            <ul class="project-features">
+                                <li>Prompt-based generation</li>
+                                <li>API request handling</li>
+                                <li>Output preview</li>
+                                <li>Loading and error states</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>API</span>
+                            </div>
+                            <div class="project-actions">
+                                <a href="projects/ai-image-generator.html" class="project-link" aria-label="Read the AI Image Generator case study"><i class="fas fa-file-lines" aria-hidden="true"></i> Case Study</a>
+                                <a href="https://mo7amed-3bnaser.github.io/Ai-Image-Generator/" target="_blank" rel="noopener" class="project-link" aria-label="Open AI Image Generator live demo"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                                <a href="https://github.com/Mo7amed-3bnaser/Ai-Image-Generator" target="_blank" rel="noopener" class="project-link" aria-label="View AI Image Generator code on GitHub"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -4677,4 +4802,4 @@
     </script>
 </body>
 
-</html>
+    </html>
