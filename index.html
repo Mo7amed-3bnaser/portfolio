@@ -3915,28 +3915,7 @@
             }
         }
 
-        /* Projects: static grid where every project card is visible without interaction */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 28px;
-        }
-
-        .project-card {
-            position: relative;
-            display: grid;
-            grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
-            border-radius: 22px;
-            background: rgba(8, 15, 26, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            overflow: hidden;
-            min-width: 0;
-        }
-
-        .project-card:hover .project-slide-media img {
-            transform: scale(1.025);
-        }
-
+        /* Project cards: action buttons (slider layout comes from mobile-responsive-fixes.css) */
         .project-actions {
             display: flex;
             flex-wrap: wrap;
@@ -3969,27 +3948,7 @@
         .project-note {
             color: var(--color-text-secondary, #94A3B8);
             font-size: 0.85rem;
-            margin: 0 0 14px;
-        }
-
-        @media (max-width: 1024px) {
-            .project-card {
-                grid-template-columns: 1fr !important;
-            }
-
-            .project-card .project-slide-content {
-                padding: 28px 24px 34px !important;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .project-card {
-                border-radius: 18px;
-            }
-
-            .project-card .project-slide-content {
-                padding: 22px 18px 26px !important;
-            }
+            margin: 14px 0 14px;
         }
     </style>
 </head>
@@ -4368,8 +4327,10 @@
                         useful product experiences.</p>
                     <div class="section-line"></div>
                 </div>
-                <div class="projects-grid" data-aos="fade-up" aria-label="Selected portfolio projects">
-                    <article class="project-card">
+                <div class="project-slider" data-aos="fade-up" aria-roledescription="carousel"
+                    aria-label="Selected portfolio projects">
+                    <div class="project-slider-track">
+                    <article class="project-slide active" aria-hidden="false">
                         <div class="project-slide-media"><img src="images/tamkeen.png"
                                 alt="Tamkeen educational platform preview" width="1931" height="913"
                                 loading="lazy">
@@ -4399,7 +4360,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-slide">
                         <div class="project-slide-media"><img
                                 src="images/WhatsApp Image 2026-03-09 at 4.34.56 PM.jpeg"
                                 alt="Masar e-learning platform preview" width="760" height="428" loading="lazy">
@@ -4429,8 +4390,8 @@
                             </div>
                         </div>
                     </article>
-                    <article class="project-card">
-                        <div class="project-slide-media"><img src="images/masdar-home.png"
+                    <article class="project-slide">
+                        <div class="project-slide-media"><img src="masdar-home.jpg"
                                 alt="Masdar International corporate website preview" width="1440" height="900" loading="lazy">
                         </div>
                         <div class="project-slide-content">
@@ -4456,7 +4417,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-slide">
                         <div class="project-slide-media"><img
                                 src="images/WhatsApp Image 2025-12-07 at 04.58.55_7fa9786e.jpg"
                                 alt="TradePulse market prices interface preview" width="760" height="428"
@@ -4482,7 +4443,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-slide">
                         <div class="project-slide-media"><img
                                 src="images/ChatGPT Image Oct 14, 2025, 03_00_33 AM.png"
                                 alt="FocusFlow productivity app preview" width="760" height="428" loading="lazy">
@@ -4509,7 +4470,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-slide">
                         <div class="project-slide-media"><img
                                 src="images/ChatGPT Image Aug 6, 2025, 05_16_59 PM.png"
                                 alt="ShopZone ecommerce website preview" width="760" height="428" loading="lazy">
@@ -4537,7 +4498,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="project-card">
+                    <article class="project-slide">
                         <div class="project-slide-media"><img
                                 src="images/ChatGPT Image Jun 17, 2025, 02_31_07 AM.png"
                                 alt="AI Image Generator interface preview" width="760" height="428" loading="lazy">
@@ -4564,6 +4525,15 @@
                             </div>
                         </div>
                     </article>
+                    </div>
+                    <button class="project-slider-btn prev" type="button" aria-label="Previous project"><i
+                            class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <button class="project-slider-btn next" type="button" aria-label="Next project"><i
+                            class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                    <div class="project-slider-footer">
+                        <div class="project-slider-dots" aria-label="Project pagination"></div>
+                        <div class="project-slider-progress" aria-hidden="true"><span></span></div>
+                    </div>
                 </div>
             </div>
         </section>
