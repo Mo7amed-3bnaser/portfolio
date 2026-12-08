@@ -5,21 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fundamentals Before Frameworks | Mohamed Abdelnaser</title>
     <meta name="description" content="Why the number of courses you finish matters less than the fundamentals you can actually connect, debug and justify.">
-    <link rel="icon" type="image/png" href="../images/3bnaser-favicon-32.png">
-    <link rel="canonical" href="https://www.3bnaser.online/blog/">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/3bnaser-favicon-32.png">
+    <link rel="canonical" href="https://www.3bnaser.online/blog/fundamentals-before-frameworks.html">
     <meta property="og:title" content="Fundamentals Before Frameworks | Mohamed Abdelnaser">
     <meta property="og:description" content="Why the number of courses you finish matters less than the fundamentals you can actually connect, debug and justify.">
     <meta property="og:type" content="article">
+    <link rel="stylesheet" href="blog-nav.css">
     <style>
 :root { --accent: #2f81d9; --bg: #05080f; --panel: rgba(8, 15, 26, 0.78); --line: rgba(255, 255, 255, 0.08); --text: #e2e8f0; --muted: #94a3b8; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.65; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.65; min-height: 100vh; }
 a { color: var(--accent); }
-.topbar { position: sticky; top: 0; z-index: 10; background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.topbar-inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; gap: 16px; }
-.back { color: var(--text); text-decoration: none; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; }
-.back:hover { color: var(--accent); }
-.wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 72px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 108px 20px 72px; }
 .meta { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px; }
 h1 { color: #f8fafc; font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
 .dek { color: var(--muted); font-size: 1.05rem; max-width: 62ch; margin-bottom: 30px; }
@@ -32,7 +29,6 @@ h1 { color: #f8fafc; font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -0.0
 .post-body ul.checks { list-style: none; margin: 0 0 18px; padding: 0; }
 .post-body ul.checks li { margin-bottom: 10px; padding-right: 4px; }
 .post-body .check-head { display: block; color: #f1f5f9; font-weight: 600; }
-.post-body ul.checks li .check-head::before { content: none; }
 .post-body .check-desc { display: block; color: var(--muted); font-size: 0.98rem; }
 .post-body .tags { direction: ltr; text-align: left; margin-top: 22px; color: var(--accent); font-size: 0.9rem; line-height: 2; }
 .source { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
@@ -47,15 +43,46 @@ h1 { color: #f8fafc; font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -0.0
 footer { border-top: 1px solid var(--line); padding: 22px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; }
 footer a { color: var(--muted); text-decoration: none; }
 footer a:hover { color: var(--accent); }
+@media (max-width: 768px) {
+  .wrap { padding: 92px 18px 60px; }
+  .panel { padding: 24px 18px 26px; border-radius: 16px; }
+  .card { padding: 22px 18px 20px; }
+}
 </style>
 </head>
 <body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a class="back" href="index.html">&larr; Back to writing</a>
-            <a class="back" href="../index.html">Portfolio</a>
+<nav class="side-nav">
+        <div class="nav-logo">
+            <a href="../index.html#home" class="logo-link">
+                <div class="logo" aria-label="3bnaser">
+                    <span class="logo-char logo-symbol" aria-hidden="true">&lt;</span>
+                    <span class="logo-char logo-symbol" aria-hidden="true">/</span>
+                    <span class="logo-char number" aria-hidden="true">3</span>
+                    <span class="logo-char logo-letter" aria-hidden="true">b</span>
+                    <span class="logo-char logo-letter" aria-hidden="true">n</span>
+                    <span class="logo-char logo-letter" aria-hidden="true">a</span>
+                    <span class="logo-char logo-letter" aria-hidden="true">s</span>
+                    <span class="logo-char logo-letter" aria-hidden="true">e</span>
+                    <span class="logo-char logo-letter" aria-hidden="true">r</span>
+                    <span class="logo-char logo-symbol s2" aria-hidden="true">&gt;</span>
+                </div>
+            </a>
         </div>
-    </header>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="../index.html#home"><span>Home</span></a></li>
+            <li><a href="../index.html#about"><span>About</span></a></li>
+            <li><a href="../index.html#skills"><span>Skills</span></a></li>
+            <li><a href="../index.html#experience"><span>Services</span></a></li>
+            <li><a href="../index.html#projects"><span>Projects</span></a></li>
+            <li><a href="index.html" class="active"><span>Blog</span></a></li>
+            <li><a href="../index.html#contact"><span>Contact</span></a></li>
+        </ul>
+    </nav>
     <main class="wrap">
         <p class="meta">Writing &middot; <time datetime="2026-07-18">18 July 2026</time> &middot; 1 min read</p>
         <h1>Fundamentals Before Frameworks</h1>
@@ -88,5 +115,17 @@ footer a:hover { color: var(--accent); }
     <footer>
         <a href="../index.html">3bnaser.online</a> &middot; <a href="index.html">All writing</a>
     </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navToggleBtn = document.querySelector('.nav-toggle-btn');
+            const sideNav = document.querySelector('.side-nav');
+            if (navToggleBtn && sideNav) {
+                navToggleBtn.addEventListener('click', function () {
+                    navToggleBtn.classList.toggle('active');
+                    sideNav.classList.toggle('collapsed');
+                });
+            }
+        });
+    </script>
 </body>
 </html>
