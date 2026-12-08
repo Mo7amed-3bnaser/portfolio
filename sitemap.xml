@@ -18,4 +18,8 @@
   <url><loc>https://www.3bnaser.online/projects/focusflow.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.3bnaser.online/projects/shopzone.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.3bnaser.online/projects/ai-image-generator.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- Blog -->
+  <url><loc>https://www.3bnaser.online/blog/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.3bnaser.online/blog/fundamentals-before-frameworks.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.3bnaser.online/blog/technical-seo-is-front-end-work.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
 </urlset>
