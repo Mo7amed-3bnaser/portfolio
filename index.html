@@ -36,7 +36,7 @@
     <meta name="geo.position" content="26.5584;31.6959">
     <meta name="ICBM" content="26.5584, 31.6959">
     <meta name="language" content="en">
-    <meta name="content-language" content="en,ar">
+    <meta name="content-language" content="en">
     <meta name="revisit-after" content="7 days">
 
     <!-- Arabic Content Meta Tags -->
@@ -113,9 +113,6 @@
 
     <!-- Additional Link Relations for SEO -->
     <link rel="alternate" href="https://www.3bnaser.online/" hreflang="en">
-    <link rel="alternate" href="https://www.3bnaser.online/" hreflang="ar">
-    <link rel="alternate" href="https://www.3bnaser.online/" hreflang="en-EG">
-    <link rel="alternate" href="https://www.3bnaser.online/" hreflang="ar-EG">
     <link rel="alternate" href="https://www.3bnaser.online/" hreflang="x-default">
     <link rel="author" href="humans.txt">
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
@@ -2509,28 +2506,6 @@
     </script>
 
     <!-- JavaScript for mobile menu toggle -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const navToggleBtn = document.querySelector('.nav-toggle-btn');
-            const sideNav = document.querySelector('.side-nav');
-            const navLinks = document.querySelectorAll('.nav-links a');
-
-            if (navToggleBtn) {
-                navToggleBtn.addEventListener('click', function () {
-                    this.classList.toggle('active');
-                    sideNav.classList.toggle('collapsed');
-                });
-            }
-
-            // Close menu when clicking on a link
-            navLinks.forEach(link => {
-                link.addEventListener('click', function () {
-                    sideNav.classList.remove('collapsed');
-                    navToggleBtn.classList.remove('active');
-                });
-            });
-        });
-    </script>
     <style>
         .scroll-indicator {
             position: absolute;
@@ -3990,6 +3965,8 @@ section .project-slider .project-slider-progress { grid-area: bar !important; wi
     section .project-slider .project-slider-dots { gap: 2px !important; }
 }
 </style>
+    <link rel="stylesheet" href="css/portfolio-refresh.css">
+    <link rel="stylesheet" href="css/site-nav.css">
 </head>
 
 <body>
@@ -4008,36 +3985,34 @@ section .project-slider .project-slider-progress { grid-area: bar !important; wi
     </div>
 
     <!-- Top Navigation -->
-    <nav class="side-nav">
-        <div class="nav-logo">
-            <a href="#home" class="logo-link">
-                <div class="logo" aria-label="3bnaser">
-                    <span class="logo-char logo-symbol" aria-hidden="true">&lt;</span>
-                    <span class="logo-char logo-symbol" aria-hidden="true">/</span>
-                    <span class="logo-char number" aria-hidden="true">3</span>
-                    <span class="logo-char logo-letter" aria-hidden="true">b</span>
-                    <span class="logo-char logo-letter" aria-hidden="true">n</span>
-                    <span class="logo-char logo-letter" aria-hidden="true">a</span>
-                    <span class="logo-char logo-letter" aria-hidden="true">s</span>
-                    <span class="logo-char logo-letter" aria-hidden="true">e</span>
-                    <span class="logo-char logo-letter" aria-hidden="true">r</span>
-                    <span class="logo-char logo-symbol s2" aria-hidden="true">&gt;</span>
-                </div>
-            </a>
-        </div>
-        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-nav__brand" href="#home" aria-label="3bnaser home">
+            <span class="site-nav__wordmark" aria-hidden="true">
+                <span>&lt;/</span>
+                <span class="site-nav__digit">3</span>
+                <span class="site-nav__letter">b</span>
+                <span class="site-nav__letter">n</span>
+                <span class="site-nav__letter">a</span>
+                <span class="site-nav__letter">s</span>
+                <span class="site-nav__letter">e</span>
+                <span class="site-nav__letter">r</span>
+                <span class="site-nav__letter">&gt;</span>
+            </span>
+        </a>
+        <button class="site-nav__toggle" type="button" aria-label="Toggle navigation menu"
+                aria-controls="site-menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
         </button>
-        <ul class="nav-links">
-            <li><a href="#home" class="active"><span>Home</span></a></li>
-            <li><a href="#about"><span>About</span></a></li>
-            <li><a href="#skills"><span>Skills</span></a></li>
-            <li><a href="#experience"><span>Services</span></a></li>
-            <li><a href="#projects"><span>Projects</span></a></li>
-            <li><a href="blog/index.html"><span>Blog</span></a></li>
-            <li><a href="#contact"><span>Contact</span></a></li>
+        <ul class="site-nav__links" id="site-menu">
+            <li><a href="#home" aria-current="location">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#writing">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
@@ -4369,7 +4344,7 @@ section .project-slider .project-slider-progress { grid-area: bar !important; wi
                 </div>
                 <div class="project-slider" data-aos="fade-up" aria-roledescription="carousel"
                     aria-label="Selected portfolio projects">
-                    <div class="project-slider-track">
+                    <div class="project-slider-track" id="project-slides">
                     <article class="project-slide active" aria-hidden="false">
                         <div class="project-slide-media"><img src="images/tamkeen.png"
                                 alt="Tamkeen educational platform preview" width="1931" height="913"
@@ -4569,6 +4544,35 @@ section .project-slider .project-slider-progress { grid-area: bar !important; wi
                         <div class="project-slider-progress" aria-hidden="true"><span></span></div>
                     </div>
                 </div>
+                <button class="project-autoplay-toggle" type="button" aria-controls="project-slides"
+                    data-pause-label="Pause autoplay" data-resume-label="Resume autoplay" hidden>
+                    <i class="fas fa-pause" aria-hidden="true"></i><span>Pause autoplay</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="writing" class="section bg-alt writing-section" aria-labelledby="writing-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="writing-title"><span>05</span> &mdash; Blog</h2>
+                    <p class="section-description">Short posts on front-end engineering, learning, and technical SEO.</p>
+                    <div class="section-line"></div>
+                </div>
+                <div class="writing-grid">
+                    <a class="writing-card" href="blog/fundamentals-before-frameworks.html">
+                        <p class="writing-date"><time datetime="2026-07-18">18 July 2026</time> &middot; 1 min read</p>
+                        <h3>Fundamentals Before Frameworks</h3>
+                        <p class="writing-excerpt" lang="ar" dir="rtl">كتير من الناس بتتخرج ومعاها شهادة ومشروع تخرج وكذا Course لكن أول ما يفتحوا Codebase حقيقي يحسوا إنهم تايهين.</p>
+                        <span class="writing-read">Read the post <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                    <a class="writing-card" href="blog/technical-seo-is-front-end-work.html">
+                        <p class="writing-date"><time datetime="2026-06-03">3 June 2026</time> &middot; 1 min read</p>
+                        <h3>Technical SEO Is Front-End Work</h3>
+                        <p class="writing-excerpt" lang="ar" dir="rtl">ممكن تبني UI ممتاز والـ Performance يبقى سريع جدًا… ومع ذلك موقعك ميظهرش في نتائج البحث بالشكل اللي متوقعه.</p>
+                        <span class="writing-read">Read the post <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                </div>
+                <div class="section-action writing-action"><a href="blog/index.html" class="btn btn-outline">View all posts</a></div>
             </div>
         </section>
 
@@ -4576,7 +4580,7 @@ section .project-slider .project-slider-progress { grid-area: bar !important; wi
         <section id="contact" class="section bg-alt contact-section-modern" aria-label="Contact Information">
             <div class="container">
                 <div class="section-header" data-aos="fade-up">
-                    <h2><span>05</span> &mdash; Contact</h2>
+                    <h2><span>06</span> &mdash; Contact</h2>
                     <p class="section-description">Tell me about the website, interface, or idea you want to turn into a clean working product.</p>
                 </div>
 
@@ -4671,6 +4675,7 @@ section .project-slider .project-slider-progress { grid-area: bar !important; wi
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js" defer></script>
 
     <!-- Custom JavaScript -->
+    <script src="js/site-nav.js" defer></script>
     <script src="js/script.js" defer></script>
 
     <!-- Form Handling Scripts -->

@@ -67,35 +67,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Keep the 3 fixed, then hide/show the remaining logo letters from the end.
-  const logoAnimatedChars = Array.from(document.querySelectorAll(".side-nav .logo .logo-letter, .side-nav .logo .logo-symbol.s2"));
-  if (logoAnimatedChars.length && !prefersReducedMotion) {
-    const charDelay = 72;
-    const cyclePause = 1450;
-    const hiddenPause = 360;
-
-    function hideLogoChar(index) {
-      if (index < 0) {
-        window.setTimeout(function () { showLogoChar(0); }, hiddenPause);
-        return;
-      }
-
-      logoAnimatedChars[index].classList.add("is-hidden");
-      window.setTimeout(function () { hideLogoChar(index - 1); }, charDelay);
-    }
-
-    function showLogoChar(index) {
-      if (index >= logoAnimatedChars.length) {
-        window.setTimeout(function () { hideLogoChar(logoAnimatedChars.length - 1); }, cyclePause);
-        return;
-      }
-
-      logoAnimatedChars[index].classList.remove("is-hidden");
-      window.setTimeout(function () { showLogoChar(index + 1); }, charDelay);
-    }
-
-    window.setTimeout(function () { hideLogoChar(logoAnimatedChars.length - 1); }, cyclePause);
-  }
   if (heroSection && !disableMouseMotionEffects) {
     let frameId = null;
     heroSection.addEventListener("mousemove", function (event) {
@@ -245,43 +216,34 @@ document.addEventListener("DOMContentLoaded", function () {
   // ============================================================
   // UNIFIED SCROLL HANDLER — single listener for everything
   // ============================================================
-  const navbarEl = document.querySelector(".side-nav");
-  const navLinks = document.querySelectorAll(".nav-links a");
-  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll('.site-nav__links a[href^="#"]');
+  const sections = document.querySelectorAll("main section[id]");
   const backToTopBtn = document.querySelector(".scroll-top-btn");
-  const NAVBAR_HEIGHT = 108;
+  const NAVBAR_HEIGHT = 110;
 
   let ticking = false;
 
   function onScroll() {
     const scrollY = window.scrollY;
 
-    // 1. Navbar scroll effect (add/remove "scrolled" class)
-    if (navbarEl) {
-      navbarEl.classList.toggle("scrolled", scrollY > 50);
-    }
-
-    // 2. Active nav link based on scroll position
-    let currentId = "";
+    // Keep the current section highlighted while scrolling into the footer.
+    let currentId = sections[0]?.id;
     sections.forEach(function (section) {
-      const sectionTop = section.offsetTop - NAVBAR_HEIGHT;
-      const sectionBottom = sectionTop + section.clientHeight;
-      if (scrollY >= sectionTop && scrollY < sectionBottom) {
-        currentId = section.getAttribute("id");
+      if (section.getBoundingClientRect().top <= NAVBAR_HEIGHT + 1) {
+        currentId = section.id;
       }
     });
 
     navLinks.forEach(function (link) {
       const isActive = link.getAttribute("href") === "#" + currentId;
-      link.classList.toggle("active", isActive);
       if (isActive) {
-        link.setAttribute("aria-current", "page");
+        link.setAttribute("aria-current", "location");
       } else {
         link.removeAttribute("aria-current");
       }
     });
 
-    // 3. Back-to-top button visibility
+    // Back-to-top button visibility
     if (backToTopBtn) {
       backToTopBtn.classList.toggle("active", scrollY > 300);
     }
@@ -295,6 +257,7 @@ document.addEventListener("DOMContentLoaded", function () {
       ticking = true;
     }
   }, { passive: true });
+  onScroll();
 
   // ============================================================
   // SMOOTH SCROLLING
@@ -429,97 +392,129 @@ document.addEventListener("DOMContentLoaded", function () {
     const slides = Array.from(projectSlider.querySelectorAll(".project-slide"));
     const prevButton = projectSlider.querySelector(".project-slider-btn.prev");
     const nextButton = projectSlider.querySelector(".project-slider-btn.next");
+    const autoplayButton = document.querySelector(".project-autoplay-toggle");
+    const autoplayLabel = autoplayButton.querySelector("span");
+    const autoplayIcon = autoplayButton.querySelector("i");
     const dotsContainer = projectSlider.querySelector(".project-slider-dots");
     const progressBar = projectSlider.querySelector(".project-slider-progress span");
     const sliderReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const AUTOPLAY_MS = 5000;
     let activeSlide = 0;
     let autoplayTimer = null;
-    let isPaused = false;
+    let progressAnimation = null;
+    let remainingTime = AUTOPLAY_MS;
+    let startedAt = 0;
+    let userPaused = sliderReducedMotion.matches;
+    let hovering = false;
     let touchStartX = 0;
 
-    slides.forEach(function (_, index) {
+    slides.forEach(function (slide, index) {
       const dot = document.createElement("button");
       dot.type = "button";
-      dot.setAttribute("aria-label", "Go to project " + (index + 1));
-      dot.addEventListener("click", function () { showSlide(index, true); });
+      dot.setAttribute("aria-label", slide.querySelector("h3").textContent.trim());
+      dot.addEventListener("click", function () { showSlide(index); });
       dotsContainer.appendChild(dot);
     });
 
     const dots = Array.from(dotsContainer.querySelectorAll("button"));
 
-    function restartProgress() {
-      if (!progressBar) return;
-      projectSlider.classList.remove("is-playing");
-      requestAnimationFrame(function () {
-        if (!isPaused && !document.hidden && !sliderReducedMotion.matches) {
-          projectSlider.classList.add("is-playing");
-        }
-      });
+    function updateAutoplayButton() {
+      autoplayLabel.textContent = userPaused ? autoplayButton.dataset.resumeLabel : autoplayButton.dataset.pauseLabel;
+      autoplayIcon.classList.toggle("fa-play", userPaused);
+      autoplayIcon.classList.toggle("fa-pause", !userPaused);
     }
 
     function updateSliderState() {
       slides.forEach(function (slide, index) {
-        var isActive = index === activeSlide;
+        const isActive = index === activeSlide;
         slide.classList.toggle("active", isActive);
         slide.setAttribute("aria-hidden", isActive ? "false" : "true");
+        slide.inert = !isActive;
       });
       dots.forEach(function (dot, index) {
         dot.classList.toggle("active", index === activeSlide);
         dot.setAttribute("aria-current", index === activeSlide ? "true" : "false");
       });
-      restartProgress();
     }
 
     function stopAutoplay() {
+      if (autoplayTimer === null) return;
       window.clearTimeout(autoplayTimer);
       autoplayTimer = null;
-      projectSlider.classList.remove("is-playing");
+      remainingTime = Math.max(0, remainingTime - (performance.now() - startedAt));
+      progressAnimation?.pause();
     }
 
     function startAutoplay() {
-      stopAutoplay();
-      if (sliderReducedMotion.matches || isPaused || document.hidden || slides.length < 2) return;
-      autoplayTimer = window.setTimeout(function () { showSlide(activeSlide + 1, false); }, AUTOPLAY_MS);
-      restartProgress();
+      if (autoplayTimer !== null || userPaused || hovering || document.hidden || slides.length < 2
+        || document.activeElement?.closest(".project-slide")) return;
+      if (!progressAnimation && progressBar?.animate && !sliderReducedMotion.matches) {
+        progressAnimation = progressBar.animate(
+          [{ width: "0%" }, { width: "100%" }],
+          { duration: AUTOPLAY_MS, fill: "forwards" }
+        );
+        progressAnimation.currentTime = AUTOPLAY_MS - remainingTime;
+      }
+      progressAnimation?.play();
+      startedAt = performance.now();
+      autoplayTimer = window.setTimeout(function () { showSlide(activeSlide + 1); }, remainingTime);
     }
 
-    function showSlide(index, userInitiated) {
+    function showSlide(index) {
+      stopAutoplay();
+      progressAnimation?.cancel();
+      progressAnimation = null;
+      remainingTime = AUTOPLAY_MS;
       activeSlide = (index + slides.length) % slides.length;
       updateSliderState();
       startAutoplay();
     }
 
-    if (prevButton) prevButton.addEventListener("click", function () { showSlide(activeSlide - 1, true); });
-    if (nextButton) nextButton.addEventListener("click", function () { showSlide(activeSlide + 1, true); });
+    prevButton.addEventListener("click", function () { showSlide(activeSlide - 1); });
+    nextButton.addEventListener("click", function () { showSlide(activeSlide + 1); });
+    autoplayButton.addEventListener("click", function () {
+      userPaused = !userPaused;
+      updateAutoplayButton();
+      if (userPaused) stopAutoplay();
+      else startAutoplay();
+    });
 
     projectSlider.addEventListener("mouseenter", function () {
-      isPaused = true;
+      hovering = true;
       stopAutoplay();
     });
     projectSlider.addEventListener("mouseleave", function () {
-      isPaused = false;
+      hovering = false;
       startAutoplay();
     });
 
+    projectSlider.addEventListener("focusin", function (event) {
+      if (event.target.closest(".project-slide")) stopAutoplay();
+    });
+    projectSlider.addEventListener("focusout", function () {
+      requestAnimationFrame(startAutoplay);
+    });
+
     projectSlider.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowLeft") showSlide(activeSlide - 1, true);
-      if (event.key === "ArrowRight") showSlide(activeSlide + 1, true);
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      if (event.target.closest(".project-slide")) projectSlider.focus();
+      const goesForward = event.key === "ArrowRight";
+      showSlide(activeSlide + (goesForward ? 1 : -1));
     });
     projectSlider.setAttribute("tabindex", "0");
 
     projectSlider.addEventListener("touchstart", function (event) {
       touchStartX = event.changedTouches[0].clientX;
-      isPaused = true;
       stopAutoplay();
     }, { passive: true });
 
     projectSlider.addEventListener("touchend", function (event) {
-      var deltaX = event.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(deltaX) > 45) showSlide(activeSlide + (deltaX < 0 ? 1 : -1), true);
-      isPaused = false;
-      startAutoplay();
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 45) showSlide(activeSlide + (deltaX < 0 ? 1 : -1));
+      else startAutoplay();
     }, { passive: true });
+    projectSlider.addEventListener("touchcancel", startAutoplay, { passive: true });
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) stopAutoplay();
@@ -527,13 +522,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     if (sliderReducedMotion.addEventListener) {
-      sliderReducedMotion.addEventListener("change", function () {
-        updateSliderState();
-        startAutoplay();
+      sliderReducedMotion.addEventListener("change", function (event) {
+        if (!event.matches) return;
+        userPaused = true;
+        stopAutoplay();
+        progressAnimation?.cancel();
+        progressAnimation = null;
+        updateAutoplayButton();
       });
     }
 
     updateSliderState();
+    updateAutoplayButton();
+    autoplayButton.hidden = slides.length < 2;
     startAutoplay();
   }
 

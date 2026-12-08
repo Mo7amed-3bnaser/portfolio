@@ -1,0 +1,146 @@
+/* Section scroll margins already reserve space for the fixed navigation. */
+html {
+    scroll-padding-top: 0 !important;
+}
+
+.project-autoplay-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin: 0 auto;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(96, 165, 250, 0.34);
+    border-radius: 999px;
+    background: #0e1929;
+    color: #dbeafe;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.project-autoplay-toggle:hover {
+    background: #172c46;
+    color: #fff;
+}
+
+.project-autoplay-toggle:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.project-autoplay-toggle[hidden] {
+    display: none;
+}
+
+#experience .service-card-v2 > i {
+    color: rgb(var(--service-icon-rgb, 128 186 255)) !important;
+    background: rgb(var(--service-icon-rgb, 128 186 255) / 0.12) !important;
+    border-color: rgb(var(--service-icon-rgb, 128 186 255) / 0.27) !important;
+}
+
+#experience .service-card-v2 > .fa-bullseye {
+    --service-icon-rgb: 105 213 239;
+}
+
+#experience .service-card-v2 > .fa-graduation-cap {
+    --service-icon-rgb: 165 170 250;
+}
+
+#experience .service-card-v2 > .fa-gauge-high {
+    --service-icon-rgb: 98 219 192;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #experience .service-card-v2.is-visible > i::before {
+        animation: service-icon-in 420ms cubic-bezier(0.22, 1, 0.36, 1)
+            var(--reveal-delay, 0ms) both;
+    }
+}
+
+@keyframes service-icon-in {
+    from { opacity: 0.5; transform: translateY(4px) scale(0.9); }
+    65% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #experience .service-card-v2:hover > i {
+        transform: none !important;
+    }
+}
+
+.writing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+.writing-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--color-border, rgba(226, 232, 240, 0.10));
+    border-radius: 18px;
+    background: #0b121e;
+    color: var(--color-text-primary, #f8fafc);
+    text-decoration: none;
+}
+
+.writing-card:is(:hover, :focus-visible) {
+    border-color: rgba(96, 165, 250, 0.5);
+    color: var(--color-text-primary, #f8fafc);
+}
+
+.writing-date {
+    margin: 0 0 10px;
+    color: var(--color-text-secondary, #a7b0be);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.writing-card h3 {
+    margin: 0 0 14px;
+    color: inherit;
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.writing-excerpt {
+    margin: 0 0 20px;
+    color: var(--color-text-secondary, #a7b0be);
+    font-family: Tahoma, system-ui, sans-serif;
+    line-height: 1.9;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.writing-read {
+    margin-top: auto;
+    color: #60a5fa;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.writing-action {
+    margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+    .writing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #writing .writing-action .btn {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+}
